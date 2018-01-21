@@ -1,5 +1,5 @@
 ## Intro
-Error Prone check to detect missing AutoDispose scope within defined scoped elements.
+[Error Prone](https://github.com/google/error-prone) check to detect missing AutoDispose scope within defined scoped elements.
 
 ## Installation
 
