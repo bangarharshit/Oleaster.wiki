@@ -1,3 +1,6 @@
+## Intro
+Error Prone check to detect missing AutoDispose scope within defined scoped elements.
+
 ## Installation
 
 Here are sample configurations which pulls in both the ErrorProne and the AutoDispose check.
@@ -75,6 +78,28 @@ Here are sample configurations which pulls in both the ErrorProne and the AutoDi
   </build>
 ```
 
+## Code example
+```java
+public static class ComponentWithLifecycle extends Activity {
+  public void observeOnSomething() {
+    Observable
+        .interval(1, TimeUnit.SECONDS)
+        .subscribe(new Consumer<Long>() {
+          @Override public void accept(Long interval) throws Exception {
+            System.out.println(interval);
+          }
+        });
+  }
+}
+```
+
+```
+./gradlew build
+error: [UseAutoDispose] Always apply an AutoDispose scope before subscribing within defined scoped elements.
+        .subscribe(new Consumer<Long>() {
+                  ^
+    (see https://github.com/uber/AutoDispose/wiki/Error-Prone-Checker)
+```
 ## Command line flags
 By default the checker is applied to standard android components with lifecycle and autodispose interfaces:
 1. Activity
